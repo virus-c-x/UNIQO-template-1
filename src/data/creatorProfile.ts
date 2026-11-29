@@ -5,7 +5,7 @@ import previewMonochromeStudy from '../assets/images/preview_monochrome_study_17
 import previewParisBalcony from '../assets/images/preview_paris_balcony_1795960981765.jpg';
 import previewPrivateStudio from '../assets/images/preview_private_studio_1795960982339.jpg';
 
-export const UNIQO_LOGO_SRC = './assets/aistudio/1795870149391_6bf3511e.png';
+export const UNIQO_LOGO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/1795870149391_6bf3511e.png`;
 export const UNIQO_URL = 'https://virus-c-x.github.io/UNIQO/';
 
 export const CREATOR_IDENTITY = {
