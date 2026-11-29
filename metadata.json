@@ -1,0 +1,6 @@
+{
+  "name": "UNIQO — Premium Creator Profile Template",
+  "description": "A bespoke dark-luxury creator profile and editorial link-in-bio showcase template designed by UNIQO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

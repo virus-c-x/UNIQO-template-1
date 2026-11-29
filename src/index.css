@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "./styles/layout-system.css";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #ece6da;
+    color: #1a1613;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #ece6da;
+  }
+}
+
+.atelier-mesh-bg {
+  background-color: #ece6da;
+  background-image:
+    radial-gradient(at 12% 14%, rgba(22, 68, 136, 0.16) 0px, transparent 52%),
+    radial-gradient(at 88% 12%, rgba(250, 248, 244, 0.85) 0px, transparent 48%),
+    radial-gradient(at 84% 88%, rgba(196, 138, 86, 0.24) 0px, transparent 54%),
+    radial-gradient(at 22% 86%, rgba(169, 184, 206, 0.22) 0px, transparent 50%),
+    linear-gradient(135deg, #efe9dd 0%, #e7dfd0 52%, #ebe4d7 100%);
+}
+
+.paper-speckle {
+  background-image: radial-gradient(rgba(26, 22, 19, 0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

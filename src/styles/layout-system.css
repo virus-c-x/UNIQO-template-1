@@ -1,0 +1,125 @@
+/*
+ * UNIQO Mandatory Layout & Responsive System
+ * Enforces zero-overflow containment, fluid sizing, and consistent alignment
+ * across all viewport sizes without altering theme colors or typography.
+ */
+
+:root {
+  --layout-container-max: 1100px;
+  --layout-gutter-xs: 1rem;
+  --layout-gutter-sm: 2rem;
+  --layout-gap-tight: 0.625rem;
+  --layout-gap-base: 0.875rem;
+  --layout-gap-relaxed: 1.25rem;
+  --layout-control-min-height: 2.25rem;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* Fluid viewport-safe page shell */
+  .layout-shell {
+    width: 100%;
+    max-width: min(100%, var(--layout-container-max));
+    margin-inline: auto;
+    padding-inline: var(--layout-gutter-xs);
+  }
+
+  @media (min-width: 640px) {
+    .layout-shell {
+      padding-inline: var(--layout-gutter-sm);
+    }
+  }
+
+  /* Containment-safe Grid & Flex primitives (prevents min-content blowout) */
+  .layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--layout-gap-base);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .layout-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .layout-flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--layout-gap-tight);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .layout-flex-wrap > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Contained surface card */
+  .layout-card {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* Contained, aligned interactive control / button */
+  .layout-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--layout-control-min-height);
+    max-width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Distortion-free responsive media frame */
+  .layout-media {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .layout-media > img,
+  .layout-media > video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Text safety inside narrow flex/grid tracks */
+  .layout-text-safe {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
