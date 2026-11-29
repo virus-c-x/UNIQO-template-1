@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        var segments = loc.pathname.split('/').filter(Boolean);
+        var isProjectPage =
+          segments.length > 0 &&
+          (loc.hostname.endsWith('.github.io') ||
+            segments[0] === 'UNIQO' ||
+            segments[0] === 'UNIQO-template-1');
+        var base = isProjectPage ? '/' + segments[0] + '/' : '/';
+        var rest = isProjectPage ? segments.slice(1).join('/') : segments.join('/');
+        var target =
+          base +
+          '?p=' +
+          encodeURIComponent('/' + rest + (loc.search || '') + (loc.hash || ''));
+        loc.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

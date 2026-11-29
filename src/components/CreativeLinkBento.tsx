@@ -86,8 +86,8 @@ export function CreativeLinkBento() {
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center justify-between gap-3 border-t border-dashed border-[#FAF8F4]/25 pt-3.5 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-            <span className="font-mono text-[11px] text-[#FAF8F4]/75">
+          <div className="flex min-w-0 shrink-0 flex-wrap items-center justify-between gap-3 border-t border-dashed border-[#FAF8F4]/25 pt-3.5 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+            <span className="min-w-0 truncate font-mono text-[11px] text-[#FAF8F4]/75">
               {CREATIVE_LINKS.onlyfans.handle}
             </span>
             <span className="inline-flex items-center gap-2 rounded-xl bg-[#FAF8F4] px-4 py-2.5 text-xs font-semibold tracking-[0.02em] text-[#164488] transition-colors duration-200 group-hover:bg-[#F3EFE7] whitespace-nowrap shrink-0">

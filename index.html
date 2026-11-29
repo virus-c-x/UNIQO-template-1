@@ -15,6 +15,17 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var p = params.get('p');
+        if (p) {
+          var cleanBase = window.location.pathname.replace(/\/$/, '');
+          var decoded = p.startsWith('/') ? p : '/' + p;
+          window.history.replaceState(null, '', cleanBase + decoded);
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
